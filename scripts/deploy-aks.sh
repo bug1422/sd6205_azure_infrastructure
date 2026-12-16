@@ -8,7 +8,7 @@ set -euo pipefail
 registry=$(az acr show --name "$ACR_NAME" --resource-group "$AZURE_RESOURCE_GROUP" --query loginServer -o tsv)
 az aks get-credentials --name "$AKS_NAME" --resource-group "$AZURE_RESOURCE_GROUP" --overwrite-existing
 kubelogin convert-kubeconfig -l azurecli
-kubectl create namespace msa-gitops --dry-run=client -o yaml | kubectl apply -f -
+kubectl create namespace msa-azure --dry-run=client -o yaml | kubectl apply -f -
 sed -i "s|image: sd6205-msa/backend$|image: $registry/todo/backend:$APP_SHA|" kubernetes/base/backend.yaml
 sed -i "s|image: sd6205-msa/frontend$|image: $registry/todo/frontend:$APP_SHA|" kubernetes/base/frontend.yaml
 kubectl apply -k kubernetes/aks
