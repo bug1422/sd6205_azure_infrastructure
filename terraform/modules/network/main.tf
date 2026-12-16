@@ -14,9 +14,3 @@ resource "azurerm_subnet" "aks" {
   virtual_network_name = azurerm_virtual_network.main.name
   address_prefixes     = [var.aks_cidr]
 }
-resource "azurerm_subnet" "jenkins" {
-  name                 = "jenkins"
-  resource_group_name  = azurerm_resource_group.main.name
-  virtual_network_name = azurerm_virtual_network.main.name
-  address_prefixes     = [cidrsubnet(var.vnet_cidr, 8, 32)]
-}

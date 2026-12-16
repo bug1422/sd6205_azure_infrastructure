@@ -26,13 +26,19 @@ variable "aks_subnet_cidr" {
   type    = string
   default = "10.62.0.0/20"
 }
-variable "operator_cidr" {
+variable "acr_name" {
   type        = string
-  description = "Single public IPv4 CIDR allowed to SSH to Jenkins and access the AKS API."
+  description = "Globally unique Azure Container Registry name (5-50 lowercase alphanumeric characters)."
+  default     = "sd6205msaacr"
   validation {
-    condition     = can(cidrnetmask(var.operator_cidr)) && can(regex("/32$", var.operator_cidr))
-    error_message = "Use a single public IPv4 address with /32."
+    condition     = can(regex("^[a-z0-9]{5,50}$", var.acr_name))
+    error_message = "ACR names must contain 5-50 lowercase letters and numbers."
   }
+}
+variable "aks_admin_group_object_ids" {
+  type        = list(string)
+  description = "Microsoft Entra group object IDs allowed to administer AKS through Azure RBAC."
+  default     = []
 }
 variable "kubernetes_version" {
   type        = string
@@ -45,13 +51,5 @@ variable "node_count" {
 }
 variable "node_vm_size" {
   type    = string
-  default = "Standard_B2s"
-}
-variable "jenkins_vm_size" {
-  type    = string
-  default = "Standard_B2s"
-}
-variable "jenkins_ssh_public_key" {
-  type        = string
-  description = "SSH public key installed on the Jenkins VM."
+  default = "Standard_D4as_v6"
 }

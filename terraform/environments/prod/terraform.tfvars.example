@@ -1,6 +1,6 @@
 subscription_id      = "00000000-0000-0000-0000-000000000000"
 project_name         = "sd6205-msa"
 environment          = "prod"
+acr_name             = "sd6205msaacr"
+aks_admin_group_object_ids = []
 location             = "Southeast Asia"
-operator_cidr        = "203.0.113.10/32"
-jenkins_ssh_public_key = "ssh-ed25519 AAAA... replace-with-your-public-key"
